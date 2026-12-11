@@ -1,0 +1,8 @@
+{
+  "banner": "SSH-2.0-OpenSSH_9.6p1 synthetic",
+  "kex_algorithms": ["curve25519-sha256"],
+  "server_host_key_algorithms": ["ssh-ed25519"],
+  "encryption_algorithms": ["aes256-gcm@openssh.com"],
+  "mac_algorithms": ["hmac-sha2-256-etm@openssh.com"],
+  "compression_algorithms": ["none"]
+}

@@ -1,0 +1,18 @@
+PORT    STATE SERVICE
+22/tcp  open  ssh
+| ssh2-enum-algos:
+|   kex_algorithms: (3)
+|       curve25519-sha256
+|       diffie-hellman-group14-sha1
+|       diffie-hellman-group16-sha512
+|   server_host_key_algorithms: (2)
+|       ssh-ed25519
+|       ssh-rsa
+|   encryption_algorithms: (2)
+|       aes256-gcm@openssh.com
+|       aes128-ctr
+|   mac_algorithms: (2)
+|       hmac-sha2-256-etm@openssh.com
+|       hmac-sha1-etm@openssh.com
+|_  compression_algorithms: (1)
+|_      none

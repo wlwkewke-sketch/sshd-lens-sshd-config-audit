@@ -1,0 +1,25 @@
+{
+  "banner": "SSH-2.0-OpenSSH_9.6p1 synthetic",
+  "algorithms": {
+    "kex": [
+      "curve25519-sha256",
+      "diffie-hellman-group1-sha1"
+    ],
+    "host_key": [
+      "ssh-ed25519",
+      "ssh-rsa"
+    ],
+    "enc": [
+      "aes256-gcm@openssh.com",
+      "aes128-cbc"
+    ],
+    "mac": [
+      "hmac-sha2-256-etm@openssh.com",
+      "hmac-sha1"
+    ],
+    "compression": [
+      "none",
+      "zlib@openssh.com"
+    ]
+  }
+}

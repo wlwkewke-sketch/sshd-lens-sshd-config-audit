@@ -1,0 +1,12 @@
+port 22
+permitrootlogin yes
+passwordauthentication yes
+pubkeyauthentication yes
+kbdinteractiveauthentication no
+maxauthtries 6
+allowtcpforwarding no
+ciphers aes256-gcm@openssh.com,chacha20-poly1305@openssh.com,aes128-cbc
+macs hmac-sha2-256-etm@openssh.com
+kexalgorithms curve25519-sha256
+hostkeyalgorithms ssh-ed25519
+pubkeyacceptedalgorithms ssh-ed25519

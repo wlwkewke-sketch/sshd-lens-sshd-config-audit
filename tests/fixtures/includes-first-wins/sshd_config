@@ -1,0 +1,14 @@
+# The early drop-in wins for Ciphers; the later weak line is shadowed.
+Include dropin/*.conf
+PermitRootLogin no
+PasswordAuthentication no
+PubkeyAuthentication yes
+KbdInteractiveAuthentication no
+PermitEmptyPasswords no
+MaxAuthTries 3
+AllowTcpForwarding no
+AllowUsers bob
+MACs hmac-sha2-256-etm@openssh.com
+KexAlgorithms curve25519-sha256
+HostKeyAlgorithms ssh-ed25519
+PubkeyAcceptedAlgorithms ssh-ed25519

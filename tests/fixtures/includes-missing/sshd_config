@@ -1,0 +1,8 @@
+Include missing-explicit.conf
+Include also-missing/*.conf
+PermitRootLogin no
+PasswordAuthentication no
+PubkeyAuthentication yes
+MaxAuthTries 3
+AllowTcpForwarding no
+AllowUsers carol

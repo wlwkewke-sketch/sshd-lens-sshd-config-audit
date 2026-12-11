@@ -1,0 +1,22 @@
+# Synthetic weak config with one planted problem per line group.
+Port 22
+Protocol 2,1
+PermitRootLogin yes
+PasswordAuthentication yes
+PermitEmptyPasswords yes
+MaxAuthTries 12
+LoginGraceTime 0
+X11Forwarding yes
+AllowTcpForwarding all
+Compression delayed
+Ciphers aes128-cbc,3des-cbc,aes256-ctr
+MACs hmac-sha1,hmac-md5
+KexAlgorithms diffie-hellman-group1-sha1,curve25519-sha256
+HostKeyAlgorithms ssh-rsa,ssh-ed25519
+PubkeyAcceptedAlgorithms ssh-dss
+BogusDirective yes
+Match User alice
+  PasswordAuthentication yes
+  PermitRootLogin yes
+  Ciphers aes256-ctr
+  Port 2222

@@ -1,0 +1,20 @@
+# Global section is hardened; the Match block reopens two settings.
+Port 22
+PermitRootLogin no
+PasswordAuthentication no
+PubkeyAuthentication yes
+KbdInteractiveAuthentication no
+MaxAuthTries 3
+AllowTcpForwarding no
+AllowUsers alice
+Ciphers aes256-gcm@openssh.com
+MACs hmac-sha2-256-etm@openssh.com
+KexAlgorithms curve25519-sha256
+HostKeyAlgorithms ssh-ed25519
+PubkeyAcceptedAlgorithms ssh-ed25519
+Match User alice Address 192.0.2.0/24
+  PasswordAuthentication yes
+  PermitRootLogin yes
+  AllowTcpForwarding yes
+Match all
+X11Forwarding no

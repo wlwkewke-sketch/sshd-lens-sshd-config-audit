@@ -1,0 +1,6 @@
+| ssh2-enum-algos:
+|   kex_algorithms: (3)
+|       curve25519-sha256
+|       ecdh-sha2-nistp256
+|   encryption_algorithms: (1)
+|_      aes256-gcm@openssh.com
