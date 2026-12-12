@@ -27,9 +27,10 @@ probe already taken can be graded with the same rules.
 
 - sshd_config parser with case-insensitive keywords, `keyword=value`,
   comments, and the real first-obtained-value-wins rule. `Port`,
-  `ListenAddress`, `HostKey`, `PermitOpen`, `PermitListen`, `AcceptEnv`,
-  and `SetEnv` accumulate; everything else keeps the first value and
-  reports later lines as shadowed (INFO), never as if they applied.
+  `ListenAddress`, `HostKey`, `HostCertificate`, `PermitOpen`,
+  `PermitListen`, `AcceptEnv`, `SetEnv`, and `Subsystem` accumulate;
+  everything else keeps the first value and reports later lines as
+  shadowed (INFO), never as if they applied.
 - `Include` globs expanded in lexical order. Real sshd resolves a relative
   path against `/etc/ssh`; this offline tool tries `--base-dir` when
   given, then the directory of the file containing the `Include` (which

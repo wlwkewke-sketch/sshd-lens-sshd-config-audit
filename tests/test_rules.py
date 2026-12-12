@@ -280,6 +280,7 @@ def test_allowlist_requirement_and_policy_opt_out():
         ("HostKeyAlgorithms", "ssh-dss", "high"),
         ("HostKeyAlgorithms", "sk-ssh-ed25519@openssh.com", None),
         ("PubkeyAcceptedAlgorithms", "ssh-rsa-cert-v01@openssh.com", "medium"),
+        ("PubkeyAcceptedAlgorithms", "webauthn-sk-ecdsa-sha2-nistp256@openssh.com", None),
     ],
 )
 def test_weak_algorithm_names_per_category(keyword, value, severity):
@@ -457,6 +458,40 @@ def test_effective_diff_equal_and_compression_none_equivalence():
     assert diffs and all(d["status"] == "equal" for d in diffs)
 
 
+def test_effective_diff_accepts_equivalent_spellings():
+    intended = parse_config_text(
+        make_config(
+            {"PermitRootLogin": "without-password", "LoginGraceTime": "2m"}
+        ),
+        "intended.conf",
+        fmt="config",
+    )
+    effective = parse_config_text(
+        make_config(
+            {"PermitRootLogin": "prohibit-password", "LoginGraceTime": "120"}
+        ),
+        "dump.txt",
+        fmt="effective",
+    )
+    findings, diffs = compare_effective(intended, effective, Policy())
+    assert findings == []
+    by_keyword = {d["keyword"]: d for d in diffs}
+    assert by_keyword["PermitRootLogin"]["status"] == "equal"
+    assert by_keyword["LoginGraceTime"]["status"] == "equal"
+    # A genuinely different duration is still a mismatch.
+    effective2 = parse_config_text(
+        make_config(
+            {"PermitRootLogin": "prohibit-password", "LoginGraceTime": "121"}
+        ),
+        "dump.txt",
+        fmt="effective",
+    )
+    findings2, _ = compare_effective(intended, effective2, Policy())
+    assert [f.keyword for f in findings2 if f.code == "EFFECTIVE_MISMATCH"] == [
+        "LoginGraceTime"
+    ]
+
+
 def test_effective_diff_skips_prefix_algorithm_lists():
     intended = parse_config_text(
         make_config({"Ciphers": "-aes128-cbc"}), "intended.conf", fmt="config"
@@ -559,6 +594,29 @@ def test_subsystem_and_other_real_keywords_are_not_unknown():
         )
     )
     assert findings == []
+
+
+def test_multiple_subsystem_and_hostcertificate_lines_accumulate():
+    findings = evaluate(
+        make_config(
+            extra=(
+                "Subsystem sftp /usr/lib/openssh/sftp-server\n"
+                "Subsystem netconf /usr/sbin/netconf-server\n"
+                "HostCertificate /etc/ssh/ssh_host_ed25519_key-cert.pub\n"
+                "HostCertificate /etc/ssh/ssh_host_rsa_key-cert.pub"
+            )
+        )
+    )
+    assert findings == []
+
+
+def test_pidfile_is_a_known_directive():
+    findings = evaluate(make_config(extra="PidFile /run/sshd.pid"))
+    assert findings == []
+    in_match = evaluate(
+        make_config(extra="Match User alice\n  PidFile /run/sshd.pid")
+    )
+    assert by_code(in_match, "DIRECTIVE_IN_MATCH")
 
 
 def test_subsystem_inside_match_is_flagged():

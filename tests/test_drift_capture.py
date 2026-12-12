@@ -120,6 +120,33 @@ def test_drift_value_compare_ignores_case_and_spacing(tmp_path):
     assert [f for f in findings if f.code.startswith("DRIFT_")] == []
 
 
+def test_drift_accepts_equivalent_spellings():
+    first = parse_config_text(
+        _base(PermitRootLogin="without-password", LoginGraceTime="2m"), "a.conf"
+    )
+    second = parse_config_text(
+        _base(PermitRootLogin="prohibit-password", LoginGraceTime="120"), "b.conf"
+    )
+    findings, rows = fleet_drift([first, second])
+    assert rows == []
+    assert [f for f in findings if f.code.startswith("DRIFT_")] == []
+    # 1m30s and 90 are the same duration; 91 is not.
+    third = parse_config_text(
+        _base(PermitRootLogin="prohibit-password", LoginGraceTime="90"), "c.conf"
+    )
+    fourth = parse_config_text(
+        _base(PermitRootLogin="prohibit-password", LoginGraceTime="1m30s"), "d.conf"
+    )
+    _, rows2 = fleet_drift([third, fourth])
+    assert rows2 == []
+    fifth = parse_config_text(
+        _base(PermitRootLogin="prohibit-password", LoginGraceTime="91"), "e.conf"
+    )
+    findings3, rows3 = fleet_drift([third, fifth])
+    assert [row["keyword"] for row in rows3] == ["LoginGraceTime"]
+    assert [f for f in findings3 if f.code == "DRIFT_DIVERGED"]
+
+
 def test_drift_needs_two_config_inputs(tmp_path, capsys):
     only = _write(tmp_path, "only.conf", _base())
     assert main([str(only), "--drift"]) == 2

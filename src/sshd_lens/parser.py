@@ -100,6 +100,7 @@ CANONICAL_DISPLAY: dict[str, str] = {
     "persourcemaxpenalties": "PerSourceMaxPenalties",
     "persourcemaxstartups": "PerSourceMaxStartups",
     "persourcenetblocksize": "PerSourceNetBlockSize",
+    "pidfile": "PidFile",
     "port": "Port",
     "printlastlog": "PrintLastLog",
     "printmotd": "PrintMotd",
@@ -140,12 +141,14 @@ KNOWN_KEYWORDS = frozenset(CANONICAL_DISPLAY) | frozenset(ALIASES)
 MULTI_KEYWORDS = frozenset(
     {
         "acceptenv",
+        "hostcertificate",
         "hostkey",
         "listenaddress",
         "permitlisten",
         "permitopen",
         "port",
         "setenv",
+        "subsystem",
     }
 )
 

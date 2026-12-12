@@ -1697,6 +1697,22 @@ def compare_effective(
 
         intended_norm = intended_occ.value.strip().lower()
         effective_norm = effective_occ.value.strip().lower()
+        if keyword == "permitrootlogin":
+            if intended_norm == "without-password":
+                intended_norm = "prohibit-password"
+            if effective_norm == "without-password":
+                effective_norm = "prohibit-password"
+        if keyword == "logingracetime":
+            intended_secs = parse_duration(intended_norm)
+            effective_secs = parse_duration(effective_norm)
+            if (
+                intended_secs is not None
+                and effective_secs is not None
+                and intended_secs == effective_secs
+            ):
+                base["status"] = "equal"
+                diffs.append(base)
+                continue
         if keyword == "compression":
             compression_equiv = {
                 "no": "no",
@@ -1751,8 +1767,15 @@ def compare_effective(
 
 def _drift_norm(keyword: str, value: str) -> str:
     collapsed = " ".join(value.strip().split())
+    if keyword == "logingracetime":
+        seconds = parse_duration(collapsed)
+        if seconds is not None:
+            return str(seconds)
     if keyword in _DRIFT_CASE_INSENSITIVE:
-        return collapsed.lower()
+        lowered = collapsed.lower()
+        if keyword == "permitrootlogin" and lowered == "without-password":
+            return "prohibit-password"
+        return lowered
     return collapsed
 
 
