@@ -237,9 +237,12 @@ MATCH_CRITERIA = frozenset(
 
 # A PEM private-key header is a line of its own ("-----BEGIN ... PRIVATE
 # KEY-----"). Requiring that shape avoids refusing a config whose comments
-# merely mention the words -- those are not key material.
+# merely mention the words -- those are not key material. Words and the
+# blanks between them use disjoint classes so the check stays linear: the
+# earlier r"\s+(?:[A-Z0-9 ]+\s+)?" let two repeats claim the same spaces and
+# took cubic time on a long run of blanks.
 _PRIVKEY_RE = re.compile(
-    r"^\s*-----BEGIN\s+(?:[A-Z0-9 ]+\s+)?PRIVATE\s+KEY-----", re.MULTILINE
+    r"^[ \t]*-----BEGIN[ \t]+(?:[A-Z0-9]+[ \t]+)*PRIVATE[ \t]+KEY-----", re.MULTILINE
 )
 _LINE_RE = re.compile(r"^([A-Za-z][A-Za-z0-9]*)\s*(?:=\s*)?(?:\s+)?(.*\S)?\s*$")
 
